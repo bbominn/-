@@ -421,14 +421,25 @@ body {
 /* ================= 5. 인게임 플레이 화면 ================= */
 #screen-gameplay {
   padding: 0;
-  position: relative;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   overflow: hidden;
+  display: none;
 }
 
-/* 배경 테마들 */
+#screen-gameplay.active {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+/* 배경 컨테이너 */
 #game-backdrop {
-  position: absolute;
-  inset: 0;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   z-index: 1;
   transition: background 0.3s ease;
 }
@@ -437,7 +448,10 @@ body {
 .stage-classroom {
   background: 
     linear-gradient(180deg, #ffccd9 0%, #ffd9e4 55%, #f1ad8d 55%, #d88963 100%);
-  position: relative;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 .stage-classroom::before {
   content: "★ 3학년 2반 칠판 ★";
@@ -458,7 +472,10 @@ body {
 .stage-bakery {
   background: 
     linear-gradient(180deg, #ffe0a3 0%, #fff2d1 60%, #e2a078 60%, #bc774d 100%);
-  position: relative;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 .stage-bakery::before {
   content: "🍰 SUE'S SWEET CAFE 🍓";
@@ -479,7 +496,10 @@ body {
 .stage-beach {
   background: 
     linear-gradient(180deg, #74d2ff 0%, #b8e8ff 50%, #ffe9a6 50%, #f6d16c 100%);
-  position: relative;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 .stage-beach::before {
   content: "🌈 SUMMER SUNSHINE BEACH 🌴";
@@ -500,7 +520,10 @@ body {
 .stage-party {
   background: 
     linear-gradient(180deg, #845ec2 0%, #d65db1 55%, #ff6f91 55%, #ff9671 100%);
-  position: relative;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
 }
 .stage-party::before {
   content: "✨ GLITTER PARTY TIME 🎉";
@@ -775,19 +798,35 @@ body {
   bottom: 40px;
   left: 50%;
   transform: translate(-50%, 0);
-  width: 64px;
-  height: 64px;
+  width: 68px;
+  height: 68px;
   background: radial-gradient(circle, #ffffff 40%, #ffe6f0 100%);
   border: 4px solid #ff4081;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 38px;
+  font-size: 40px;
   cursor: grab;
   box-shadow: 0 6px 12px rgba(216, 43, 107, 0.35);
   z-index: 15;
-  transition: transform 0.08s ease-out;
+  touch-action: none;
+  transition: transform 0.15s ease-out;
+}
+
+#slingshot-fruit.dragging {
+  transition: none !important;
+  cursor: grabbing !important;
+}
+
+#slingshot-fruit.reloading {
+  animation: fruitPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+@keyframes fruitPop {
+  0% { transform: translate(-50%, 0) scale(0); opacity: 0; }
+  75% { transform: translate(-50%, 0) scale(1.2); opacity: 1; }
+  100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
 }
 
 #slingshot-fruit:active {
@@ -808,8 +847,8 @@ body {
   bottom: 8px;
   font-size: 13px;
   color: #ff3377;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 3px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 14px;
   border-radius: 12px;
   border: 2px solid #ffadc9;
   white-space: nowrap;
