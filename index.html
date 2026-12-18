@@ -2,226 +2,278 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>🍓 슈의 과일 던지기 대작전! 🍇</title>
-  <!-- 2000년대 슈게임 감성 한글 웹폰트 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Do+Hyeon&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI CAFE – 레시피 대모험</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 최상위 플래시 아케이드 컨테이너 -->
-  <div id="game-wrapper">
-    <!-- 플래시 게임 상단 장식 프레임 -->
-    <header id="retro-header">
-      <div class="header-decor left-decor">🎀 ✨</div>
-      <h1 class="game-title">★ 슈의 과일 던지기 ★</h1>
-      <div class="header-decor right-decor">✨ 🎀</div>
-      <div class="audio-toggle-btn" id="audio-toggle" title="소리 켜기/끄기">🔊</div>
-    </header>
+  <div id="app-viewport">
+    <div id="game-shell">
 
-    <!-- 게임 스크린 메인 스테이지 (800x600 비율 유지) -->
-    <main id="game-stage">
-      
-      <!-- ================= 1. 과일 선택 화면 ================= -->
-      <section id="screen-fruit-select" class="screen active">
-        <div class="screen-ribbon">Step 1. 던질 과일을 골라봐!</div>
-        <p class="screen-subtitle">던지고 싶은 새콤달콤 과일을 터치/클릭해봐요~♡</p>
-        
-        <div class="cards-grid fruit-grid" id="fruit-list">
-          <!-- JS에서 과일 목록 동적 렌더링 -->
+      <!-- ==================== 1. 메인 화면 ==================== -->
+      <section id="screen-main" class="screen active">
+        <canvas id="main-bg-canvas" width="1280" height="720"></canvas>
+        <div class="main-bg-scrim"></div>
+
+        <div class="main-top-bar">
+          <div class="booth-pill">고등학교 축제 인공지능탐구부 체험 부스</div>
+          <div class="top-control-group">
+            <button class="pixel-btn btn-mini btn-wood btn-toggle-bgm">BGM ON</button>
+            <button class="pixel-btn btn-mini btn-wood btn-toggle-sfx">효과음 ON</button>
+            <button class="pixel-btn btn-mini btn-wood btn-toggle-fullscreen">전체 화면</button>
+          </div>
         </div>
 
-        <div class="action-footer">
-          <button id="btn-to-char" class="retro-btn candy-pink next-btn" disabled>캐릭터 고르러 가기 ➔</button>
+        <div class="main-center-card">
+          <div class="title-sprite-row">
+            <img id="icon-title-barista" class="pixel-img title-barista" alt="바리스타 캐릭터">
+            <div class="title-text-block">
+              <div class="title-eyebrow">RETRO PIXEL MAZE ADVENTURE</div>
+              <h1 class="main-title">AI CAFE</h1>
+              <div class="main-subtitle">레시피 대모험</div>
+            </div>
+            <img id="icon-title-cafe" class="pixel-img title-cafe" alt="AI 카페 건물">
+          </div>
+
+          <p class="main-desc">
+            제한 시간 안에 픽셀 미로를 탐험하며 원하는 음료 재료를 모으고 <strong>AI CAFE</strong>로 탈출하세요!<br>
+            게임에서 획득한 재료만으로 동아리 바리스타가 실제 음료를 만들어 드립니다.
+          </p>
+
+          <div id="main-rule-summary" class="main-rule-pill">
+            제한 시간 45초 · 베이스 1 + 맛 1 + 토핑 최대 3 (+얼음)
+          </div>
+
+          <div class="main-menu-buttons">
+            <button id="btn-start-game" class="pixel-btn btn-hero btn-green">게임 시작</button>
+            <button id="btn-how-to-play" class="pixel-btn btn-hero btn-amber">게임 방법</button>
+            <button id="btn-open-admin" class="pixel-btn btn-hero btn-slate">
+              <img id="icon-btn-admin" class="pixel-img btn-inline-icon" alt="">
+              관리자 설정
+            </button>
+          </div>
         </div>
-      </section>
 
-      <!-- ================= 2. 캐릭터 선택 화면 ================= -->
-      <section id="screen-char-select" class="screen">
-        <div class="screen-ribbon">Step 2. 맞출 캐릭터를 선택해!</div>
-        <p class="screen-subtitle">화면 중앙에서 과일을 맞을 친구를 골라줘요~</p>
-
-        <div class="cards-grid char-grid" id="char-list">
-          <!-- JS에서 캐릭터 목록 동적 렌더링 -->
-        </div>
-
-        <div class="action-footer two-btn">
-          <button id="btn-back-to-fruit" class="retro-btn candy-yellow">⬅ 이전으로</button>
-          <button id="btn-to-stage" class="retro-btn candy-pink next-btn" disabled>장소 고르러 가기 ➔</button>
-        </div>
-      </section>
-
-      <!-- ================= 3. 장소 선택 화면 ================= -->
-      <section id="screen-stage-select" class="screen">
-        <div class="screen-ribbon">Step 3. 과일을 던질 장소는 어디?</div>
-        <p class="screen-subtitle">마음에 드는 예쁜 배경을 골라보세요!</p>
-
-        <div class="cards-grid stage-grid" id="stage-list">
-          <!-- JS에서 장소 목록 동적 렌더링 -->
-        </div>
-
-        <div class="action-footer two-btn">
-          <button id="btn-back-to-char" class="retro-btn candy-yellow">⬅ 이전으로</button>
-          <button id="btn-to-guide" class="retro-btn candy-pink next-btn" disabled>게임 방법 확인 ➔</button>
+        <div class="main-footer-bar">
+          <span>조작: 키보드 방향키 (↑↓←→) 또는 WASD</span>
+          <span>·</span>
+          <span>오프라인 실행 지원 · AI CAFE 축제 부스 공식 웹 게임</span>
         </div>
       </section>
 
-      <!-- ================= 4. 게임 방법 안내 화면 ================= -->
-      <section id="screen-guide" class="screen">
-        <div class="guide-modal-box">
-          <div class="modal-ribbon">🍓 과일 던지기 하는 법! 🎯</div>
-          
-          <div class="guide-steps">
-            <div class="guide-item">
-              <div class="guide-icon">👇</div>
-              <div class="guide-text">
-                <strong>1. 마우스로 과일을 잡고 당겨요!</strong>
-                <span>화면 아래의 과일을 꾹 누른 채 뒤로 당기면 조준선이 나타나요.</span>
+      <!-- ==================== 2. 게임 화면 ==================== -->
+      <section id="screen-game" class="screen">
+        <!-- 상단 HUD 바 -->
+        <header id="game-hud-top">
+          <div id="hud-timer-box" class="hud-timer-box">
+            <img id="icon-hud-clock" class="pixel-img hud-icon" alt="타이머">
+            <span class="timer-label">남은 시간</span>
+            <span id="hud-timer-value" class="timer-value">45초</span>
+          </div>
+
+          <div id="hud-objective" class="hud-objective">
+            목표: 음료 베이스(1)와 맛 재료(1)를 모아 카페로 탈출하세요!
+          </div>
+
+          <div class="hud-top-actions">
+            <button class="pixel-btn btn-mini btn-wood btn-toggle-bgm">BGM ON</button>
+            <button class="pixel-btn btn-mini btn-wood btn-toggle-sfx">효과음 ON</button>
+            <button id="btn-hud-retry" class="pixel-btn btn-mini btn-amber" title="새 미로로 다시 시작">새 미로</button>
+            <button class="pixel-btn btn-mini btn-wood btn-toggle-fullscreen">전체화면</button>
+            <button id="btn-hud-admin" class="pixel-btn btn-mini btn-slate" title="주문 내역 및 설정">관리자</button>
+            <button id="btn-hud-home" class="pixel-btn btn-mini btn-red">메인</button>
+          </div>
+        </header>
+
+        <!-- 중앙 미로 + 오른쪽 재료/컵 패널 -->
+        <div id="game-body">
+          <div id="maze-stage">
+            <canvas id="maze-canvas" width="960" height="632"></canvas>
+            <div id="active-buffs-bar" class="active-buffs-bar"></div>
+            <div id="game-toast" class="game-toast"></div>
+            <div class="maze-key-hint">이동: 방향키 / WASD · 워프 구멍: 랜덤 순간이동 · 출구: 반짝이는 AI CAFE</div>
+          </div>
+
+          <aside id="game-sidebar">
+            <!-- 획득한 재료 목록 및 개수 -->
+            <div class="sidebar-panel inventory-panel">
+              <div class="panel-header">획득한 재료 목록</div>
+
+              <div class="inv-group">
+                <div class="inv-group-head">
+                  <span class="inv-tag tag-base">음료 베이스</span>
+                  <span id="inv-count-base" class="inv-counter">0 / 1</span>
+                </div>
+                <div id="inv-slot-base" class="inv-slot"></div>
+              </div>
+
+              <div class="inv-group">
+                <div class="inv-group-head">
+                  <span class="inv-tag tag-flavor">맛 재료</span>
+                  <span id="inv-count-flavor" class="inv-counter">0 / 1</span>
+                </div>
+                <div id="inv-slot-flavor" class="inv-slot"></div>
+              </div>
+
+              <div class="inv-group">
+                <div class="inv-group-head">
+                  <span class="inv-tag tag-topping">토핑</span>
+                  <span id="inv-count-topping" class="inv-counter">0 / 3</span>
+                </div>
+                <div id="inv-slot-topping" class="inv-slot inv-slot-toppings"></div>
+              </div>
+
+              <div class="inv-group inv-group-compact">
+                <div class="inv-group-head">
+                  <span class="inv-tag tag-ice">얼음 (별도)</span>
+                  <span id="inv-count-ice" class="inv-counter">0 / 1</span>
+                </div>
+                <div id="inv-slot-ice" class="inv-slot"></div>
               </div>
             </div>
 
-            <div class="guide-item">
-              <div class="guide-icon">📏</div>
-              <div class="guide-text">
-                <strong>2. 당긴 거리에 따라 파워 UP!</strong>
-                <span>멀리 당길수록 더 강하고 멀리 날아간답니다! 각도를 조절해 조준해요.</span>
+            <!-- 실시간 음료 컵 -->
+            <div class="sidebar-panel cup-panel">
+              <div class="panel-header">
+                <img id="icon-hud-cup" class="pixel-img panel-head-icon" alt="">
+                실시간 음료 컵
               </div>
-            </div>
-
-            <div class="guide-item">
-              <div class="guide-icon">💦</div>
-              <div class="guide-text">
-                <strong>3. 마우스를 놓으면 발사 & 명중!</strong>
-                <span>캐릭터를 맞추면 <strong>과일즙 자국</strong>이 1~2초간 팡팡 터져요!</span>
+              <div class="cup-canvas-box">
+                <canvas id="hud-cup-canvas" width="144" height="192"></canvas>
               </div>
+              <div id="hud-cup-status" class="cup-status-label">빈 컵 (재료 대기 중)</div>
             </div>
-          </div>
-
-          <div class="guide-preview-selected">
-            선택한 과일: <span id="guide-fruit-name">🍓 딸기</span> | 
-            타겟: <span id="guide-char-name">슈</span> | 
-            장소: <span id="guide-stage-name">핑크 교실</span>
-          </div>
-
-          <div class="action-footer two-btn">
-            <button id="btn-back-to-stage-from-guide" class="retro-btn candy-yellow">⬅ 장소 다시 고르기</button>
-            <button id="btn-start-game" class="retro-btn start-pulse-btn">🎮 게임 시작하기! 🎮</button>
-          </div>
+          </aside>
         </div>
       </section>
 
-      <!-- ================= 5. 게임 플레이 화면 ================= -->
-      <section id="screen-gameplay" class="screen">
-        <!-- 배경 컨테이너 (선택한 장소 CSS 테마) -->
-        <div id="game-backdrop" class="stage-classroom"></div>
+      <!-- ==================== 3. 게임 결과 화면 ==================== -->
+      <section id="screen-result" class="screen">
+        <canvas id="confetti-canvas" width="1280" height="720"></canvas>
 
-        <!-- 상단 스코어보드 HUD (사용자 요구사항 완벽 반영) -->
-        <!-- 왼쪽 상단: 던진 과일 수 (회색) -->
-        <div class="hud-top-left">
-          <div class="hud-title">던진 과일</div>
-          <div class="score-number gray-score" id="hud-thrown-count">0</div>
-        </div>
+        <div class="result-container">
+          <header class="result-header">
+            <div class="result-header-left">
+              <span id="result-status-badge" class="result-badge success">MISSION CLEAR!</span>
+              <h2 id="result-heading">탈출 성공! 나만의 AI 카페 음료가 완성되었어요!</h2>
+            </div>
+            <div id="result-order-number" class="order-number-ticket">주문번호 #001</div>
+          </header>
 
-        <!-- 중앙 상단: 콤보 / 이펙트 알림 -->
-        <div class="hud-top-center">
-          <div id="combo-banner" class="hidden">🎉 NICE SHOT!</div>
-        </div>
+          <!-- 성공 시 본문 -->
+          <div id="result-success-body" class="result-grid">
+            <!-- 왼쪽: 완성 음료 이미지 + AI 작명 -->
+            <div class="result-card result-drink-card">
+              <div class="result-ai-pill-row">
+                <span id="result-ai-source" class="ai-source-badge">AI 레시피 작명</span>
+              </div>
+              <div class="result-cup-frame">
+                <canvas id="result-cup-canvas" width="192" height="256"></canvas>
+              </div>
+              <h3 id="result-drink-name" class="result-drink-name">딸기구름 라떼</h3>
+              <p id="result-drink-desc" class="result-drink-desc"></p>
+              <div id="result-allergens" class="result-allergens-box"></div>
+            </div>
 
-        <!-- 오른쪽 상단: 맞춘 과일 수 (동일 폰트, 동일 크기, 컬러) -->
-        <div class="hud-top-right">
-          <div class="hud-title">맞춘 과일</div>
-          <div class="score-number color-score" id="hud-hit-count">0</div>
-        </div>
-
-        <!-- 중앙 타겟 캐릭터 영역 (SVG/Canvas & Splatter 데칼 레이어) -->
-        <div id="target-character-wrapper">
-          <div id="character-avatar" class="character-idle">
-            <!-- JS에서 캐릭터 SVG 렌더링 -->
+            <!-- 오른쪽: 획득 재료 + 실제 제조 레시피 -->
+            <div class="result-card result-recipe-card">
+              <div class="recipe-sub-block">
+                <h4>획득한 재료 목록 (제조 용량)</h4>
+                <div id="result-ingredients-list" class="result-ingredients-list"></div>
+              </div>
+              <div class="recipe-sub-block recipe-steps-block">
+                <h4>실제 음료 제조 레시피 (부스 바리스타용)</h4>
+                <ol id="result-recipe-steps" class="result-recipe-steps"></ol>
+              </div>
+            </div>
           </div>
-          <!-- 맞았을 때 1~2초간 자국이 남는 과일즙 데칼 컨테이너 -->
-          <div id="splatter-layer"></div>
-        </div>
 
-        <!-- 비행 중인 과일들과 파티클 캔버스 레이어 -->
-        <canvas id="game-canvas" width="800" height="600"></canvas>
-
-        <!-- 하단 영역 -->
-        <!-- 왼쪽 아래: 일시 중지 & 게임 종료 버튼 -->
-        <div class="hud-bottom-left">
-          <button id="btn-pause" class="retro-control-btn pause-btn" title="게임 일시 중지">⏸️ 일시 정지</button>
-          <button id="btn-quit" class="retro-control-btn quit-btn" title="게임 종료">⏹️ 게임 종료</button>
-        </div>
-
-        <!-- 중앙 아래: 발사대 및 과일 슬링샷 인터랙션 -->
-        <div id="slingshot-area">
-          <div class="slingshot-pedestal"></div>
-          <div id="rubber-band-svg-wrap">
-            <svg id="rubber-band-svg" width="200" height="150" viewBox="0 0 200 150">
-              <path id="rubber-left" d="M 40,80 Q 100,80 100,80" stroke="#ff77a9" stroke-width="6" stroke-linecap="round" fill="none" />
-              <path id="rubber-right" d="M 160,80 Q 100,80 100,80" stroke="#ff77a9" stroke-width="6" stroke-linecap="round" fill="none" />
-            </svg>
+          <!-- 실패 시 본문 -->
+          <div id="result-fail-body" class="result-fail-box hidden">
+            <div class="fail-message-card">
+              <h3>시간이 모두 지났어요!</h3>
+              <p>음료 베이스 1종과 어울리는 맛 재료 1종을 획득하면 출구 카페 문이 열립니다.<br>다시 도전해서 나만의 AI 카페 음료를 완성해 보세요!</p>
+              <div id="fail-collected-summary" class="fail-collected-summary"></div>
+            </div>
           </div>
-          <div id="slingshot-fruit" class="slingshot-fruit-ready" title="마우스로 잡고 당겨보세요!">
-            <span id="ready-fruit-emoji">🍓</span>
-          </div>
-          <div class="drag-hint">👇 과일을 꾹 잡고 아래로 당겨서 쏘세요!</div>
-        </div>
 
+          <footer class="result-footer">
+            <button id="btn-result-restart" class="pixel-btn btn-hero btn-green">다시 시작 (다음 참가자)</button>
+            <button id="btn-result-orders" class="pixel-btn btn-hero btn-blue">주문 내역 확인</button>
+            <button id="btn-result-home" class="pixel-btn btn-hero btn-amber">메인 화면</button>
+          </footer>
+        </div>
       </section>
 
-      <!-- ================= 일시 정지 모달 ================= -->
-      <div id="modal-pause" class="modal-overlay hidden">
-        <div class="retro-modal-box">
-          <div class="modal-title">⏸️ 게임 일시 정지</div>
-          <p class="modal-msg">잠시 쉬어가는 시간~ 언제든 다시 던질 수 있어요!</p>
-          <div class="modal-buttons">
-            <button id="btn-resume" class="retro-btn candy-pink">▶️ 계속하기</button>
-            <button id="btn-restart-game" class="retro-btn candy-yellow">🔄 다시 시작</button>
-            <button id="btn-to-main" class="retro-btn candy-gray">🏠 과일 다시 고르기</button>
+      <!-- ==================== 게임 방법 모달 ==================== -->
+      <div id="modal-guide" class="modal-overlay hidden">
+        <div class="pixel-modal guide-modal">
+          <div class="modal-header">
+            <h2>AI CAFE – 레시피 대모험 게임 방법</h2>
+            <button id="btn-guide-close" class="pixel-btn btn-mini btn-red">닫기</button>
+          </div>
+          <div class="modal-body">
+            <div class="guide-rules-row">
+              <div class="guide-rule-card">
+                <h3>1. 이동 · 장애물 · 부스터 · 워프</h3>
+                <p><strong>방향키 / WASD</strong>로 이동하세요! <strong>진흙</strong>은 감속, <strong>커피 슬라임</strong>은 -3초 페널티를 줍니다. 반대로 <strong>스피드샷(가속) · +5초 시계 · 방어막</strong> 부스터와 어디로 나올지 모르는 <strong>랜덤 워프 구멍</strong>을 활용해 보세요!</p>
+              </div>
+              <div class="guide-rule-card">
+                <h3>2. 재료 획득 규칙</h3>
+                <ul>
+                  <li><strong>음료 베이스</strong>: 최대 1종류 (필수)</li>
+                  <li><strong>맛 재료</strong>: 최대 1종류 (필수)</li>
+                  <li><strong>토핑</strong>: 음료 1잔당 최대 3개 제한 (선택)</li>
+                  <li><strong>얼음</strong>: 토핑 개수와 별도로 획득 가능</li>
+                </ul>
+              </div>
+              <div class="guide-rule-card">
+                <h3>3. 음료 조합 & 탈출</h3>
+                <p>베이스와 맛 재료를 모두 획득하면 <strong>AI CAFE 출구</strong>에 불이 켜지며 탈출할 수 있어요! 어울리지 않는 맛 재료는 자동으로 비활성화됩니다.</p>
+                <div id="guide-pairing-rules" class="guide-pairing-box"></div>
+              </div>
+            </div>
+
+            <div class="guide-encyclopedia">
+              <h3>등장 재료 픽셀 도감</h3>
+              <div id="guide-ingredients-grid" class="guide-ingredients-grid"></div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btn-guide-start" class="pixel-btn btn-green">바로 게임 시작하기!</button>
           </div>
         </div>
       </div>
 
-      <!-- ================= 게임 종료 / 결과 정산 모달 ================= -->
-      <div id="modal-gameover" class="modal-overlay hidden">
-        <div class="retro-modal-box result-box">
-          <div class="modal-title">🎀 게임 종료! 과일 파티 🎀</div>
-          
-          <div class="result-stats">
-            <div class="stat-row">
-              <span class="stat-label">총 던진 과일:</span>
-              <span class="stat-value gray-val" id="result-thrown">0</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-label">맞추기 성공:</span>
-              <span class="stat-value color-val" id="result-hit">0</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-label">명중률:</span>
-              <span class="stat-value highlight-val" id="result-accuracy">0%</span>
-            </div>
-            <div class="stat-rank-wrap">
-              <div class="rank-badge" id="result-rank">🍓 과일 초보 슈터</div>
-            </div>
+      <!-- ==================== 관리자 설정 모달 ==================== -->
+      <div id="modal-admin" class="modal-overlay hidden">
+        <div class="pixel-modal admin-modal">
+          <div class="modal-header">
+            <h2>AI CAFE 관리자 설정 및 부스 운영 패널</h2>
+            <button id="btn-admin-close" class="pixel-btn btn-mini btn-red">닫기</button>
           </div>
-
-          <div class="modal-buttons">
-            <button id="btn-play-again" class="retro-btn candy-pink">🔄 한 번 더 던지기!</button>
-            <button id="btn-result-to-main" class="retro-btn candy-yellow">🍉 과일/캐릭터 다시 고르기</button>
+          <div class="admin-tabs">
+            <button class="admin-tab-btn active" data-tab="general">기본 설정 · AI · 초기화</button>
+            <button class="admin-tab-btn" data-tab="ingredients">재료 · 재고 · 용량 · 알레르기</button>
+            <button class="admin-tab-btn" data-tab="pairings">음료 조합 규칙</button>
+            <button class="admin-tab-btn" data-tab="orders">주문 내역 확인</button>
           </div>
+          <div id="admin-tab-content" class="admin-body"></div>
+          <div id="admin-toast" class="admin-toast"></div>
         </div>
       </div>
 
-    </main>
-
-    <!-- 하단 플래시 게임 정보 풋터 -->
-    <footer id="retro-footer">
-      <span>ⓒ 2000s Sue Flash Game Retro Tribute • Fruit Throwing Game</span>
-    </footer>
+    </div>
   </div>
 
-  <script src="game.js"></script>
+  <!-- 순수 바닐라 스크립트 (file:// 오프라인 환경 완벽 호환) -->
+  <script src="js/data.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/maze.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/cupRenderer.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/game.js"></script>
 </body>
 </html>
